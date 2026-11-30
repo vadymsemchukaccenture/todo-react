@@ -1,0 +1,17 @@
+{
+  "injected": {
+    "coder:0": [],
+    "tester:0": [],
+    "tester:1": [
+      {
+        "dates": 2,
+        "finding": "Add and pass an acceptance verification that renders the normal application entry point and asserts the first-level heading text is exactly `My Todo App` with capitalization and spacing preserved."
+      },
+      {
+        "dates": 2,
+        "finding": "Add and pass a rendered regression smoke check covering: add a task, edit it, complete it, delete it, and exercise filtering."
+      }
+    ]
+  },
+  "slot": "recurring_rejection_patterns"
+}

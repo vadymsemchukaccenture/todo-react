@@ -1,0 +1,14 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given the application is rendered, When the page is viewed, Then the visible title reads \u201cMy Todo App\u201d."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given the visible title has been updated, When the rendered application is inspected, Then all styles, layout, behavior, and other visible content remain unchanged."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given the change is implemented, When the relevant tests are run, Then they pass."
+  }
+]

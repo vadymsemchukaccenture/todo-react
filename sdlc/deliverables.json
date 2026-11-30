@@ -1,0 +1,10 @@
+{
+  "deliverables": [
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Replace only the existing visible top-level heading text with My Todo App.",
+      "agent": "Coder"
+    }
+  ]
+}
