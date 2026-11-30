@@ -1,0 +1,27 @@
+[
+  {
+    "criterion": "AC-1",
+    "text": "Given the application is rendered, When the page is viewed, Then the visible title reads \u201cMy Todo App\u201d.",
+    "probes": [],
+    "tests": [
+      "app/src/App.test.jsx"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-2",
+    "text": "Given the visible title has been updated, When the rendered application is inspected, Then all styles, layout, behavior, and other visible content remain unchanged.",
+    "probes": [],
+    "tests": [
+      "app/src/App.test.jsx"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-3",
+    "text": "Given the change is implemented, When the relevant tests are run, Then they pass.",
+    "probes": [],
+    "tests": [],
+    "status": "UNCOVERED"
+  }
+]
