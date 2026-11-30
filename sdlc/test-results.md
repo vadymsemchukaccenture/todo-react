@@ -1,43 +1,35 @@
 # Test results
 
 ## Summary
-Passed: N/A | Failed: N/A | Skipped: N/A | Duration: N/A
+Passed: 3 | Failed: 0 | Skipped: 0 | Duration: 1.52s
 
-No automated test runner or project test command is configured, so no test runner summary was produced. The focused source/diff assertion completed successfully, but lint and build could not execute because dependencies/tooling are unavailable.
+Commands executed from `app/`:
+- `npx vitest run --environment jsdom --reporter=verbose` — passed (3 tests)
+- `npm run lint` — passed
+- `npm run build` — passed
 
 ## Test cases
 | Test | Status | New/Updated/Existing | Description |
 |---|---|---|---|
-| No automated test cases configured | NOT RUN | Existing | `package.json` has no test script and the repository has no test framework or test suite. |
+| application rendered regression > AC-1: renders the normal entry point with the exact first-level heading | PASS | New | Renders `src/main.jsx` and verifies the sole `h1` text is exactly `My Todo App`, preserving capitalization and spacing. |
+| application rendered regression > AC-2: keeps the form, filters, task list, and semantic layout rendered | PASS | New | Verifies `Form`, `FilterButton`, `Todo`, the list heading, populated task list, layout classes, and one-h1 semantics render together. |
+| application rendered regression > AC-2: add, edit, complete, filter, and delete a task in the rendered UI | PASS | New | Exercises add, edit, completion, Active/Completed/All filtering, deletion, list rendering, and focus transfer to the task-count heading. |
 
 ## Regression report
 | Existing test | Result | Classification | Notes |
 |---|---|---|---|
-| N/A | NOT RUN | PASSING | No persisted test suite exists. The complete implementation diff was inspected and contains only the required `<h1>` text replacement in `src/App.jsx`. |
+| No persisted pre-Coder test suite was present | N/A | PASSING | The new feature-owned rendered suite passes; no existing test required updating. |
 
 ## Coverage areas
-- AC-1 (static focused verification): `src/App.jsx` contains exactly one `<h1>My Todo App</h1>`.
-- AC-2 (diff verification): the committed change from the base commit changes only `TodoMatic` to `My Todo App`; surrounding JSX, layout, styles, and behavior are unchanged.
-- AC-3: not executable. `yarn lint` and `yarn build` failed because `yarn` is unavailable; equivalent npm scripts failed because `eslint` and `vite` are not installed. There is no test script.
-- Rendered UI and interaction smoke verification were not covered because project dependencies/tooling are unavailable.
+- AC-1: normal entry-point rendering and exact first-level heading text are covered.
+- AC-2: rendered component presence, semantic structure, task list, count heading, focus behavior, and add/edit/complete/filter/delete behavior are covered.
+- AC-2: application, filter, and list CSS class hooks used for layout and spacing are checked in the rendered DOM. No pixel screenshot baseline is configured.
+- AC-3: lint, build, and the complete available automated suite pass.
+- No APIs or design-section-7 error cases apply to this copy-only UI change.
 
 ## Implementation bugs found
 None
 
 ## Non-blocking observations
-- [note] Rendered UI verification could not be performed in this environment because dependencies are not installed.
-- [note] `yarn lint` / `yarn build` could not run because Yarn is unavailable; `npm run lint` / `npm run build` could not run because the local ESLint and Vite binaries are unavailable.
-
-## Commands
-- `git status --short; git diff 5318efde9e7c33403f067dac9c98f05d1123d7ee..HEAD -- src/App.jsx; test "$(grep -c '<h1>My Todo App</h1>' src/App.jsx)" -eq 1` — PASS.
-- `yarn lint` — NOT EXECUTED by tooling (exit 127: `yarn: not found`).
-- `yarn build` — NOT EXECUTED by tooling (exit 127: `yarn: not found`).
-- `npm run lint` — FAILED to start (exit 127: `eslint: not found`).
-- `npm run build` — FAILED to start (exit 127: `vite: not found`).
-
-## Verdict
-A = 0
-B = 0
-The title change and minimal diff are verified; automated lint, build, rendered UI, and test-runner checks are unavailable in this environment.
-
-APPROVED
+- [note] Test dependencies were installed transiently with `--no-save`; no package manifest or lockfile change was retained.
+- [note] Pixel-level visual regression is not configured, so visual verification uses rendered semantics and the existing layout class hooks.
