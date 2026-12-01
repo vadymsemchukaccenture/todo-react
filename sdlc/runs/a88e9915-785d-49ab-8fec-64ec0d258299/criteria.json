@@ -1,0 +1,26 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given the todo list contains active and completed todos, When the user activates \u201cClear completed\u201d, Then every completed todo is removed and every active todo remains visible in its original order."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given at least one completed todo exists, When the list is displayed, Then a \u201cClear completed\u201d action is available."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given no completed todos exist, When the list is displayed, Then the \u201cClear completed\u201d action is unavailable or hidden."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given completed and active todos have been counted, When the user activates \u201cClear completed\u201d, Then the remaining-todo count is recalculated from the retained active todos without counting removed todos."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given the user has cleared completed todos, When the app reloads, Then the removed completed todos stay removed and the previously active todos remain present."
+  },
+  {
+    "id": "AC-6",
+    "text": "Given a list containing multiple completed todos, When the user activates the action once, Then all completed todos are removed in that single operation."
+  }
+]
