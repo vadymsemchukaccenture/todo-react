@@ -1,0 +1,34 @@
+{
+  "deliverables": [
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Add the Clear completed state transition, native disabled button, stable test id, and existing-heading focus behavior.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/index.css",
+      "type": "MODIFY",
+      "description": "Style the new primary clear action with a 12px radius, #7C3AED color, disabled state, and visible keyboard focus.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/App.test.jsx",
+      "type": "CREATE_OR_MODIFY_IF_PRESENT",
+      "description": "Cover clearing completed tasks, preserving active tasks and filters, disabled availability, the acn test id, heading count, and focus behavior.",
+      "agent": "Tester"
+    },
+    {
+      "path": "package.json",
+      "type": "MODIFY",
+      "description": "Declare the automated component test command and minimal Vitest, jsdom, and Testing Library dependencies.",
+      "agent": "Coder"
+    },
+    {
+      "path": "yarn.lock",
+      "type": "MODIFY",
+      "description": "Record resolved versions for the newly declared test dependencies.",
+      "agent": "Coder"
+    }
+  ]
+}
