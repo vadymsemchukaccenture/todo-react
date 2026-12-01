@@ -1,0 +1,10 @@
+{
+  "deliverables": [
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Replace only the visible h1 text 'TodoMatic' with 'My Todo App' while preserving all existing JSX and behavior.",
+      "agent": "Coder"
+    }
+  ]
+}
