@@ -1,0 +1,22 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given at least one completed todo and one active todo, When the user activates \u201cClear completed,\u201d Then every completed todo is removed and every active todo remains."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given multiple completed todos under any selected filter, When the user activates \u201cClear completed,\u201d Then all completed todos are removed from app state and the selected filter remains unchanged."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given no completed todos, When the list renders, Then the \u201cClear completed\u201d control is unavailable for activation."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given the feature is rendered, When the automated test runs, Then the main control is found through a `data-testid` beginning with `acn-` and activating it is shown to remove completed todos."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given clearing completed todos decreases the task count, When the updated list renders, Then the remaining-task heading reflects the current filtered count and receives focus consistently with existing deletion behavior."
+  }
+]
