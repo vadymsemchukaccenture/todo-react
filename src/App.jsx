@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import Form from "./components/Form";
+import { normalizePriority } from "./utils/priority";
 import FilterButton from "./components/FilterButton";
 import Todo from "./components/Todo";
 import { nanoid } from "nanoid";
@@ -30,7 +31,11 @@ function App(props) {
       if (id === task.id) {
         // use object spread to make a new obkect
         // whose `completed` prop has been inverted
-        return { ...task, completed: !task.completed };
+        return {
+          ...task,
+          completed: !task.completed,
+          priority: normalizePriority(task.priority),
+        };
       }
       return task;
     });
@@ -47,7 +52,11 @@ function App(props) {
       // if this task has the same ID as the edited task
       if (id === task.id) {
         // Copy the task and update its name
-        return { ...task, name: newName };
+        return {
+          ...task,
+          name: newName,
+          priority: normalizePriority(task.priority),
+        };
       }
       // Return the original task if it's not the edited task
       return task;
@@ -62,6 +71,7 @@ function App(props) {
         id={task.id}
         name={task.name}
         completed={task.completed}
+        priority={task.priority}
         key={task.id}
         toggleTaskCompleted={toggleTaskCompleted}
         deleteTask={deleteTask}
@@ -78,8 +88,13 @@ function App(props) {
     />
   ));
 
-  function addTask(name) {
-    const newTask = { id: "todo-" + nanoid(), name: name, completed: false };
+  function addTask(name, priority) {
+    const newTask = {
+      id: "todo-" + nanoid(),
+      name,
+      completed: false,
+      priority: normalizePriority(priority),
+    };
     setTasks([...tasks, newTask]);
   }
 

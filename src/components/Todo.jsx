@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { normalizePriority } from "../utils/priority";
 
 function usePrevious(value) {
   const ref = useRef(null);
@@ -11,6 +12,7 @@ function usePrevious(value) {
 function Todo(props) {
   const [isEditing, setEditing] = useState(false);
   const [newName, setNewName] = useState("");
+  const effectivePriority = normalizePriority(props.priority);
 
   const editFieldRef = useRef(null);
   const editButtonRef = useRef(null);
@@ -74,6 +76,12 @@ function Todo(props) {
         <label className="todo-label" htmlFor={props.id}>
           {props.name}
         </label>
+        <span
+          className={`todo-priority todo-priority--${effectivePriority.toLowerCase()}`}
+          aria-label={`Priority: ${effectivePriority}`}
+        >
+          {effectivePriority}
+        </span>
       </div>
       <div className="btn-group">
         <button

@@ -101,6 +101,57 @@ body {
   background-color: #000;
   color: #fff;
 }
+.label__priority {
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+#new-todo-priority {
+  width: 100%;
+  min-height: 4.4rem;
+  padding: 0.8rem 1.2rem;
+  border: 2px solid #565656;
+  border-radius: 0;
+  background: #fff;
+  color: #1b1b1b;
+  font: inherit;
+}
+
+#new-todo-priority:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+.todo-priority {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.todo-priority--low {
+  background: #e7f5ec;
+  color: #155724;
+}
+
+.todo-priority--medium {
+  background: #fff3cd;
+  color: #664d03;
+}
+
+.todo-priority--high {
+  background: #f8d7da;
+  color: #842029;
+}
+
 .btn-group {
   display: flex;
   justify-content: space-between;
@@ -230,7 +281,10 @@ body {
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
   clear: left;
-  display: block;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   font-family: Arial, sans-serif;
   font-size: 1.6rem;
   font-weight: 400;
