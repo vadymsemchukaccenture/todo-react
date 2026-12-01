@@ -23,6 +23,7 @@ const FILTER_NAMES = Object.keys(FILTER_MAP);
 function App(props) {
   const [tasks, setTasks] = useState(props.tasks);
   const [filter, setFilter] = useState("All");
+  const hasCompletedTasks = tasks.some((task) => task.completed === true);
 
   function toggleTaskCompleted(id) {
     const updatedTasks = tasks.map((task) => {
@@ -35,6 +36,12 @@ function App(props) {
       return task;
     });
     setTasks(updatedTasks);
+  }
+
+  function clearCompletedTasks() {
+    setTasks((currentTasks) =>
+      currentTasks.filter((task) => task.completed !== true),
+    );
   }
 
   function deleteTask(id) {
@@ -100,6 +107,15 @@ function App(props) {
       <h1>TodoMatic</h1>
       <Form addTask={addTask} />
       <div className="filters btn-group stack-exception">{filterList}</div>
+      <button
+        type="button"
+        className="btn clear-completed-button"
+        data-testid="acn-clear-completed-button"
+        disabled={!hasCompletedTasks}
+        onClick={clearCompletedTasks}
+      >
+        Clear completed
+      </button>
       <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
         {headingText}
       </h2>

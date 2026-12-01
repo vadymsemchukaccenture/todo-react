@@ -75,6 +75,27 @@ body {
   display: inline-block;
   margin-top: 0.4rem;
 }
+.btn.clear-completed-button {
+  border-radius: 12px;
+  background-color: #7C3AED;
+  color: #fff;
+}
+
+.btn.clear-completed-button:hover:not(:disabled) {
+  background-color: #6d28d9;
+}
+
+.btn.clear-completed-button:disabled {
+  background-color: #a78bfa;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.btn.clear-completed-button:focus-visible {
+  outline: 3px solid #111827;
+  outline-offset: 3px;
+}
+
 .btn {
   border: 0.2rem solid #4d4d4d;
   cursor: pointer;
