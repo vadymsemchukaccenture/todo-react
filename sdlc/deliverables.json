@@ -1,0 +1,52 @@
+{
+  "deliverables": [
+    {
+      "path": "src/utils/priority.js",
+      "type": "CREATE",
+      "description": "Defines the accepted priorities, Medium default, and shared normalization behavior.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Stores priority on new todos and preserves a normalized Medium fallback during todo updates.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/components/Form.jsx",
+      "type": "MODIFY",
+      "description": "Adds an accessible controlled priority selector and passes its value into todo creation.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/components/Todo.jsx",
+      "type": "MODIFY",
+      "description": "Renders each todo's effective priority as readable text while preserving existing actions.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/index.css",
+      "type": "MODIFY",
+      "description": "Adds responsive, accessible styling for the selector and priority labels.",
+      "agent": "Coder"
+    },
+    {
+      "path": "package.json",
+      "type": "MODIFY",
+      "description": "Adds the test command and compatible test dependencies without removing existing scripts.",
+      "agent": "Coder"
+    },
+    {
+      "path": "yarn.lock",
+      "type": "MODIFY",
+      "description": "Locks the added automated-testing dependencies for the existing Yarn workflow.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/App.test.jsx",
+      "type": "CREATE",
+      "description": "Tests priority choices, default and all creation paths, labels, legacy fallback, and update preservation.",
+      "agent": "Tester"
+    }
+  ]
+}
