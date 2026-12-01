@@ -1,0 +1,30 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given the create-todo form is visible, When the user opens the priority control, Then Low, Medium, and High are available and Medium is selected by default."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given the user enters a todo name and selects any valid priority, When the user submits the form, Then the new todo is added with that selected priority."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given a todo with Low, Medium, or High priority is displayed, When the todo list renders, Then the item shows a small text label containing its exact priority."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given an existing or supplied todo has no priority or an invalid priority, When that todo is rendered, Then it is displayed and treated as Medium priority without an error."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given an existing todo is treated as Medium because its priority is missing, When that todo is completed, edited, or otherwise updated, Then its other todo behavior continues to work and its effective priority remains Medium."
+  },
+  {
+    "id": "AC-6",
+    "text": "Given the priority behavior is covered by automated tests, When the test suite runs, Then tests verify selector choices, the Medium default, creation for each priority, visible labels, and the legacy fallback."
+  },
+  {
+    "id": "AC-7",
+    "text": "Given the updated app is built and linted, When validation commands run, Then the build and lint checks pass."
+  }
+]
