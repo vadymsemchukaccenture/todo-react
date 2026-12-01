@@ -1,0 +1,14 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given the application renders successfully, When a user views the page, Then the visible title reads \u201cMy Todo App\u201d."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given the updated application, When a user inspects other content and performs existing interactions, Then they remain unchanged by the title update."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given applicable automated tests are run, When the suite completes, Then all tests pass with title-specific expectations updated to \u201cMy Todo App\u201d."
+  }
+]
