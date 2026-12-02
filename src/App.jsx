@@ -23,6 +23,7 @@ const FILTER_NAMES = Object.keys(FILTER_MAP);
 function App(props) {
   const [tasks, setTasks] = useState(props.tasks);
   const [filter, setFilter] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
 
   function toggleTaskCompleted(id) {
     const updatedTasks = tasks.map((task) => {
@@ -55,8 +56,18 @@ function App(props) {
     setTasks(editedTaskList);
   }
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
   const taskList = tasks
     ?.filter(FILTER_MAP[filter])
+    .filter(
+      (task) =>
+        !normalizedQuery || task.name.toLowerCase().includes(normalizedQuery),
+    )
+    .sort((firstTask, secondTask) =>
+      firstTask.name.localeCompare(secondTask.name, undefined, {
+        sensitivity: "base",
+      }),
+    )
     .map((task) => (
       <Todo
         id={task.id}
@@ -100,6 +111,21 @@ function App(props) {
       <h1>TodoMatic</h1>
       <Form addTask={addTask} />
       <div className="filters btn-group stack-exception">{filterList}</div>
+      <div className="form-group">
+        <label htmlFor="task-search" className="label__lg">
+          Search tasks
+        </label>
+        <input
+          type="text"
+          id="task-search"
+          name="task-search"
+          className="input__lg"
+          data-testid="acn-task-search"
+          autoComplete="off"
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+        />
+      </div>
       <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
         {headingText}
       </h2>
