@@ -1,0 +1,10 @@
+{
+  "deliverables": [
+    {
+      "path": "src/components/Form.jsx",
+      "type": "MODIFY",
+      "description": "Display the current character count from the existing controlled value and link it to the new-task input without changing submission behavior.",
+      "agent": "Coder"
+    }
+  ]
+}
