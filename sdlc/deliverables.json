@@ -1,0 +1,52 @@
+{
+  "deliverables": [
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Add search state and derive the visible task list from combined status, title, and ordering criteria.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/components/SearchInput.jsx",
+      "type": "CREATE",
+      "description": "Provide the controlled accessible title-search control with a stable acn- test identifier.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/index.css",
+      "type": "MODIFY",
+      "description": "Style the search input and visible label consistently with existing todo UI conventions.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/App.test.jsx",
+      "type": "CREATE",
+      "description": "Cover live search, combined filters, no-match behavior, retained query, task mutations, accessibility, and ordering.",
+      "agent": "Tester"
+    },
+    {
+      "path": "src/test/setup.js",
+      "type": "CREATE",
+      "description": "Register jest-dom matchers for Vitest React component tests.",
+      "agent": "Tester"
+    },
+    {
+      "path": "vite.config.js",
+      "type": "MODIFY",
+      "description": "Configure Vitest to run React tests in jsdom with the shared setup file.",
+      "agent": "Coder"
+    },
+    {
+      "path": "package.json",
+      "type": "MODIFY",
+      "description": "Declare the test command and test-only React testing dependencies.",
+      "agent": "Coder"
+    },
+    {
+      "path": "yarn.lock",
+      "type": "MODIFY",
+      "description": "Lock the new test-only packages and their transitive dependencies.",
+      "agent": "Coder"
+    }
+  ]
+}
