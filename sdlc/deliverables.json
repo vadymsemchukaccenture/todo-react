@@ -1,39 +1,45 @@
 {
   "deliverables": [
     {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Delegate title updates to the pure rename utility and propagate validation outcomes to the inline editor.",
+      "agent": "Coder"
+    },
+    {
       "path": "src/components/Todo.jsx",
       "type": "MODIFY",
-      "description": "Implement prefilled inline title editing, save/cancel behavior, validation, accessible errors, and focus restoration.",
+      "description": "Implement prefilled inline title editing with Save, Cancel, accessible validation, stable test IDs, and focus restoration.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/taskUpdates.js",
+      "type": "CREATE",
+      "description": "Provide pure title validation and immutable task update logic that preserves unrelated state and list order.",
       "agent": "Coder"
     },
     {
       "path": "src/index.css",
       "type": "MODIFY",
-      "description": "Add inline validation styling and apply the project button and color conventions used by the editor.",
+      "description": "Style inline edit buttons and accessible title-validation errors according to project visual guidelines.",
       "agent": "Coder"
     },
     {
       "path": "package.json",
       "type": "MODIFY",
-      "description": "Add the minimal component-test dependencies and Vitest test script.",
-      "agent": "Coder"
-    },
-    {
-      "path": "vite.config.js",
-      "type": "MODIFY",
-      "description": "Configure Vitest to execute component tests in jsdom.",
+      "description": "Add the test command and test-only React DOM dependencies needed for feature coverage.",
       "agent": "Coder"
     },
     {
       "path": "yarn.lock",
       "type": "MODIFY",
-      "description": "Regenerate the Yarn lockfile for the declared testing dependencies.",
+      "description": "Lock the newly declared test-only dependency versions without changing unrelated dependencies.",
       "agent": "Coder"
     },
     {
       "path": "src/components/Todo.test.jsx",
       "type": "CREATE",
-      "description": "Test AC-1 through AC-6 for inline prefill, save, state preservation, cancel, validation, and focus behavior.",
+      "description": "Cover inline editing, submission, cancellation, validation, state preservation, focus, ordering, and stable selectors for AC-1 through AC-6.",
       "agent": "Tester"
     }
   ]
