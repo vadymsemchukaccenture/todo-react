@@ -1,0 +1,16 @@
+{
+  "deliverables": [
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Add an immutable editTask callback keyed by todo id and pass it to each Todo.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/components/Todo.jsx",
+      "type": "MODIFY",
+      "description": "Implement Edit mode with prefilling, focus management, Save and Cancel actions, keyboard submission, and accessible title validation.",
+      "agent": "Coder"
+    }
+  ]
+}
