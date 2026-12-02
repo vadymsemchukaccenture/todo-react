@@ -1,0 +1,26 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given a visible todo, When the user selects Edit, Then an editing form appears with that todo's current title already present and the title field receives focus."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given the edit form is open with a changed valid title, When the user selects Save or submits the form, Then that todo displays the changed title, all other task data remains unchanged, and editing mode closes."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given the edit form is open, When the user changes the title and selects Cancel, Then the todo keeps its original title and returns to normal view."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given the edit form is open, When the user attempts to save an empty or whitespace-only title, Then no blank title is stored and the edit form remains available for correction."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given editing is canceled or saved, When the todo returns to normal view, Then focus returns to its Edit control."
+  },
+  {
+    "id": "AC-6",
+    "text": "Given the app supports adding, completing, filtering, and deleting todos, When a user edits a title, Then each existing operation continues to work without regression."
+  }
+]
