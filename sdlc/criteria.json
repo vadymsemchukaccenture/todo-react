@@ -1,0 +1,26 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given an existing todo in the normal view, When the user selects its Edit action, Then that todo enters edit mode, the title field contains its current title, and focus is placed in the field."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given a todo in edit mode with a changed non-empty title, When the user activates Save or presses Enter, Then the matching todo is updated by id, edit mode closes, and the new title is displayed."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given multiple todos, When one todo title is saved, Then the other todos and the edited todo\u2019s completion state remain unchanged."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given a todo in edit mode with a whitespace-only title, When the user attempts to save, Then edit mode remains open, no todo is changed, and an accessible validation message is shown."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given a todo in edit mode with an unsaved title change, When the user selects Cancel, Then the original title is displayed and no todo data is changed."
+  },
+  {
+    "id": "AC-6",
+    "text": "Given a todo has entered edit mode, When the user navigates and submits using the keyboard, Then the Edit, title field, Save, and Cancel controls are reachable and perform the behaviors defined above."
+  }
+]
