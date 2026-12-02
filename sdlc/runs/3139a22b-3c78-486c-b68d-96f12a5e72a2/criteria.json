@@ -1,0 +1,18 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given the new-task form is open, When the input is empty, Then the visible counter shows 0 characters."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given the new-task input is focused, When the user types or pastes `Buy milk`, Then the counter shows 8 characters without submitting the form."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given the new-task input contains `Buy milk`, When the user deletes the final character, Then the counter immediately shows 7 characters."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given the input contains `Buy milk` and the All filter is selected, When the user submits with Add or Enter, Then `Buy milk` appears in the task list, the input clears, and the counter shows 0 characters."
+  }
+]
