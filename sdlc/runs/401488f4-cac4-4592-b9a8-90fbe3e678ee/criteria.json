@@ -1,0 +1,30 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given an active or completed todo in its normal display state, When the user activates Edit, Then an input opens prefilled with the current title."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given a title-edit input with a nonblank changed value, When the user activates Save or presses Enter, Then the todo displays the new title and exits edit mode."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given a title-edit input with a blank or whitespace-only value, When the user attempts to save, Then a validation message is shown, editing remains open, and the stored title is unchanged."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given a title-edit input with the current unchanged title, When the user saves, Then editing exits successfully without corrupting the todo."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given a title-edit input with unsaved changes, When the user activates Cancel or presses Escape, Then the original title is retained and editing closes."
+  },
+  {
+    "id": "AC-6",
+    "text": "Given an active or completed todo with edits, When the edit is saved or cancelled, Then the todo keeps its original ID and completion status and existing todo functionality remains available."
+  },
+  {
+    "id": "AC-7",
+    "text": "Given editing mode, When Save or Cancel completes the flow, Then focus returns to that todo\u2019s Edit button."
+  }
+]
