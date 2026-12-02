@@ -1,0 +1,26 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given an existing todo displayed in the list, When the user selects Edit, Then an inline text field appears in that task row and is prefilled with the existing title."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given the inline editor contains a changed non-empty title, When the user selects Save or submits the form, Then the row displays the updated title and exits edit mode."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given a completed or active todo with existing state and an identifier, When its title is saved, Then its completion state, identifier, list position, and unrelated task properties remain unchanged."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given the inline editor is open, When the user selects Cancel, Then the original title remains displayed and no task state is changed."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given the inline title contains only whitespace or is empty, When the user attempts to save, Then the title is not updated, edit mode remains active, and an accessible validation message is displayed."
+  },
+  {
+    "id": "AC-6",
+    "text": "Given the user activates inline editing with a keyboard or pointer, When edit mode opens, Then focus moves to the title field; when save or cancel closes edit mode, Then focus returns to that task\u2019s Edit control."
+  }
+]
