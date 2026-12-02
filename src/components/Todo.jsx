@@ -11,6 +11,7 @@ function usePrevious(value) {
 function Todo(props) {
   const [isEditing, setEditing] = useState(false);
   const [newName, setNewName] = useState("");
+  const [validationMessage, setValidationMessage] = useState("");
 
   const editFieldRef = useRef(null);
   const editButtonRef = useRef(null);
@@ -21,13 +22,33 @@ function Todo(props) {
     setNewName(event.target.value);
   }
 
-  // NOTE: As written, this function has a bug: it doesn't prevent the user
-  // from submitting an empty form. This is left as an exercise for developers
-  // working through MDN's React tutorial.
+  function beginEditing() {
+    setNewName(props.name);
+    setValidationMessage("");
+    setEditing(true);
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
-    props.editTask(props.id, newName);
+    const trimmedTitle = newName.trim();
+
+    if (!trimmedTitle) {
+      setValidationMessage(
+        "Enter a title with at least one non-space character.",
+      );
+      editFieldRef.current.focus();
+      return;
+    }
+
+    props.editTask(props.id, trimmedTitle);
     setNewName("");
+    setValidationMessage("");
+    setEditing(false);
+  }
+
+  function handleCancel() {
+    setNewName("");
+    setValidationMessage("");
     setEditing(false);
   }
 
@@ -44,13 +65,22 @@ function Todo(props) {
           value={newName}
           onChange={handleChange}
           ref={editFieldRef}
+          aria-invalid={validationMessage ? "true" : undefined}
+          aria-describedby={
+            validationMessage ? `${props.id}-validation-message` : undefined
+          }
         />
+        {validationMessage && (
+          <p id={`${props.id}-validation-message`} aria-live="polite">
+            {validationMessage}
+          </p>
+        )}
       </div>
       <div className="btn-group">
         <button
           type="button"
           className="btn todo-cancel"
-          onClick={() => setEditing(false)}>
+          onClick={handleCancel}>
           Cancel
           <span className="visually-hidden">renaming {props.name}</span>
         </button>
@@ -79,9 +109,7 @@ function Todo(props) {
         <button
           type="button"
           className="btn"
-          onClick={() => {
-            setEditing(true);
-          }}
+          onClick={beginEditing}
           ref={editButtonRef}>
           Edit <span className="visually-hidden">{props.name}</span>
         </button>
