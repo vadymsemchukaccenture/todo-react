@@ -1,0 +1,10 @@
+{
+  "deliverables": [
+    {
+      "path": "src/components/Todo.jsx",
+      "type": "MODIFY",
+      "description": "Complete accessible todo title editing with prefilled drafts, trim validation, Cancel discard behavior, and focus restoration.",
+      "agent": "Coder"
+    }
+  ]
+}
