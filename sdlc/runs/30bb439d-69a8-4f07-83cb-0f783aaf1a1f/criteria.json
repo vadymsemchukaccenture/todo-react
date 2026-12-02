@@ -1,0 +1,30 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given five tasks and two completed tasks, When the list renders, Then \u201c2 of 5 tasks completed\u201d is visible next to the list heading."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given two of five tasks are complete, When the user adds a task, Then the indicator shows \u201c2 of 6 tasks completed\u201d without a reload."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given two of five tasks are complete, When the user completes an active task and then uncompletes it, Then the indicator shows \u201c3 of 5 tasks completed\u201d and then \u201c2 of 5 tasks completed.\u201d"
+  },
+  {
+    "id": "AC-4",
+    "text": "Given two of five tasks are complete, When the user deletes a completed task and then deletes an active task, Then the indicator shows \u201c1 of 4 tasks completed\u201d and then \u201c1 of 3 tasks completed,\u201d and focus returns to the list heading after each deletion."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given two of five tasks are complete, When the user switches between All, Active, and Completed, Then the visible rows follow the selected filter while the indicator stays at \u201c2 of 5 tasks completed.\u201d"
+  },
+  {
+    "id": "AC-6",
+    "text": "Given one task remains, When the user deletes it, Then the indicator shows \u201c0 of 0 tasks completed.\u201d"
+  },
+  {
+    "id": "AC-7",
+    "text": "Given two of five tasks are complete, When the user saves a task name edit, Then the updated name appears and the indicator still shows \u201c2 of 5 tasks completed.\u201d"
+  }
+]
