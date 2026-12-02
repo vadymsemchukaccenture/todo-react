@@ -1,0 +1,22 @@
+{
+  "deliverables": [
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Derive completion totals from all tasks and render the indicator beside the existing list heading without changing its accessible association or focus behavior.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/index.css",
+      "type": "MODIFY",
+      "description": "Lay out the heading and count side by side with wrapping for narrow screens.",
+      "agent": "Coder"
+    },
+    {
+      "path": "tests/completed-task-count.browser.js",
+      "type": "CREATE",
+      "description": "Provide dependency-free browser assertions covering AC-1 through AC-7.",
+      "agent": "Tester"
+    }
+  ]
+}
