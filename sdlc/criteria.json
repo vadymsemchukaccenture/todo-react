@@ -1,0 +1,22 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given a task is displayed in normal view, When the user selects Edit, Then the edit field receives focus and is prefilled with the task's current title."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given a task is in edit mode with a changed non-empty title, When the user selects Save, Then the normal task view displays the changed title and edit mode closes."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given a task has a specific identity and completion state, When its title is saved, Then its identity and completion state remain unchanged."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given a task has an unsaved title change in edit mode, When the user selects Cancel, Then edit mode closes and the original saved title remains displayed."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given a task is in edit mode, When the user submits an empty or whitespace-only title, Then the saved title remains unchanged, edit mode remains open, and an understandable validation message is exposed."
+  }
+]
