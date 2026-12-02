@@ -1,0 +1,34 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given tasks with distinct titles, When the user types part of a title into the search input above the task list, Then only matching tasks that are allowed by the selected filter remain visible without requiring submission."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given tasks whose titles contain mixed uppercase and lowercase characters, When the user searches with a different letter case, Then matching tasks are still visible."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given Active is selected and some active and completed tasks match the query, When the user enters that query, Then only matching active tasks are visible."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given Completed is selected and some active and completed tasks match the query, When the user enters that query, Then only matching completed tasks are visible."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given All is selected, When the user searches for a title substring, Then all matching tasks are visible regardless of completion state."
+  },
+  {
+    "id": "AC-6",
+    "text": "Given a non-empty search query and a currently selected filter, When the user clears the search input, Then all tasks allowed by that filter are visible again."
+  },
+  {
+    "id": "AC-7",
+    "text": "Given a supported task workflow is in use, When the user adds, edits, completes, reactivates, or deletes a task while search is active, Then existing functionality continues to work and the displayed results update according to the active query and filter."
+  },
+  {
+    "id": "AC-8",
+    "text": "Given the task list is rendered, When the user views it, Then the search input appears above the list and follows the application\u2019s established control styling and accessibility conventions."
+  }
+]
