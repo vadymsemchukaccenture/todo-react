@@ -1,0 +1,40 @@
+{
+  "deliverables": [
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Validate and apply title-only edits, return UI-safe edit results, and render tasks in case-insensitive alphabetical order.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/components/Todo.jsx",
+      "type": "MODIFY",
+      "description": "Implement prefilled validated title editing with explicit controls, keyboard handling, test identifiers, and focus restoration.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/index.css",
+      "type": "MODIFY",
+      "description": "Style edit controls and accessible validation feedback according to project visual rules.",
+      "agent": "Coder"
+    },
+    {
+      "path": "package.json",
+      "type": "MODIFY",
+      "description": "Add a non-watch UI test command and development-only test dependencies.",
+      "agent": "Coder"
+    },
+    {
+      "path": "yarn.lock",
+      "type": "MODIFY",
+      "description": "Lock the added UI testing dependencies using the repository's Yarn workflow.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/App.test.jsx",
+      "type": "CREATE",
+      "description": "Test editing, validation, sorting, state preservation, regressions, keyboard behavior, accessibility, and focus restoration through the app UI.",
+      "agent": "Tester"
+    }
+  ]
+}
