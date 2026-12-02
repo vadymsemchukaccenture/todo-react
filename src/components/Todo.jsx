@@ -10,7 +10,8 @@ function usePrevious(value) {
 
 function Todo(props) {
   const [isEditing, setEditing] = useState(false);
-  const [newName, setNewName] = useState("");
+  const [newName, setNewName] = useState(props.name);
+  const [validationMessage, setValidationMessage] = useState("");
 
   const editFieldRef = useRef(null);
   const editButtonRef = useRef(null);
@@ -18,21 +19,42 @@ function Todo(props) {
   const wasEditing = usePrevious(isEditing);
 
   function handleChange(event) {
-    setNewName(event.target.value);
+    const enteredName = event.target.value;
+    setNewName(enteredName);
+    if (validationMessage && enteredName.trim()) {
+      setValidationMessage("");
+    }
   }
 
-  // NOTE: As written, this function has a bug: it doesn't prevent the user
-  // from submitting an empty form. This is left as an exercise for developers
-  // working through MDN's React tutorial.
+  function beginEditing() {
+    setNewName(props.name);
+    setValidationMessage("");
+    setEditing(true);
+  }
+
+  function cancelEditing() {
+    setNewName(props.name);
+    setValidationMessage("");
+    setEditing(false);
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
-    props.editTask(props.id, newName);
-    setNewName("");
+    const trimmedName = newName.trim();
+
+    if (!trimmedName) {
+      setValidationMessage("Please enter a title.");
+      editFieldRef.current?.focus();
+      return;
+    }
+
+    props.editTask(props.id, trimmedName);
+    setValidationMessage("");
     setEditing(false);
   }
 
   const editingTemplate = (
-    <form className="stack-small" onSubmit={handleSubmit}>
+    <form className="stack-small" onSubmit={handleSubmit} noValidate>
       <div className="form-group">
         <label className="todo-label" htmlFor={props.id}>
           New name for {props.name}
@@ -44,13 +66,22 @@ function Todo(props) {
           value={newName}
           onChange={handleChange}
           ref={editFieldRef}
+          aria-invalid={Boolean(validationMessage)}
+          aria-describedby={
+            validationMessage ? `${props.id}-title-error` : undefined
+          }
         />
+        {validationMessage ? (
+          <p id={`${props.id}-title-error`} role="alert">
+            {validationMessage}
+          </p>
+        ) : null}
       </div>
       <div className="btn-group">
         <button
           type="button"
           className="btn todo-cancel"
-          onClick={() => setEditing(false)}>
+          onClick={cancelEditing}>
           Cancel
           <span className="visually-hidden">renaming {props.name}</span>
         </button>
@@ -79,9 +110,7 @@ function Todo(props) {
         <button
           type="button"
           className="btn"
-          onClick={() => {
-            setEditing(true);
-          }}
+          onClick={beginEditing}
           ref={editButtonRef}>
           Edit <span className="visually-hidden">{props.name}</span>
         </button>
@@ -97,9 +126,9 @@ function Todo(props) {
 
   useEffect(() => {
     if (!wasEditing && isEditing) {
-      editFieldRef.current.focus();
+      editFieldRef.current?.focus();
     } else if (wasEditing && !isEditing) {
-      editButtonRef.current.focus();
+      editButtonRef.current?.focus();
     }
   }, [wasEditing, isEditing]);
 
