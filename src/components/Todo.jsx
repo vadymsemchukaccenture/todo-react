@@ -21,12 +21,25 @@ function Todo(props) {
     setNewName(event.target.value);
   }
 
-  // NOTE: As written, this function has a bug: it doesn't prevent the user
-  // from submitting an empty form. This is left as an exercise for developers
-  // working through MDN's React tutorial.
+  function beginEditing() {
+    setNewName(props.name);
+    setEditing(true);
+  }
+
+  function cancelEditing() {
+    setNewName(props.name);
+    setEditing(false);
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
-    props.editTask(props.id, newName);
+    const trimmedName = newName.trim();
+
+    if (trimmedName.length === 0) {
+      return;
+    }
+
+    props.editTask(props.id, trimmedName);
     setNewName("");
     setEditing(false);
   }
@@ -50,7 +63,7 @@ function Todo(props) {
         <button
           type="button"
           className="btn todo-cancel"
-          onClick={() => setEditing(false)}>
+          onClick={cancelEditing}>
           Cancel
           <span className="visually-hidden">renaming {props.name}</span>
         </button>
@@ -79,9 +92,7 @@ function Todo(props) {
         <button
           type="button"
           className="btn"
-          onClick={() => {
-            setEditing(true);
-          }}
+          onClick={beginEditing}
           ref={editButtonRef}>
           Edit <span className="visually-hidden">{props.name}</span>
         </button>
@@ -97,9 +108,9 @@ function Todo(props) {
 
   useEffect(() => {
     if (!wasEditing && isEditing) {
-      editFieldRef.current.focus();
+      editFieldRef.current?.focus();
     } else if (wasEditing && !isEditing) {
-      editButtonRef.current.focus();
+      editButtonRef.current?.focus();
     }
   }, [wasEditing, isEditing]);
 
