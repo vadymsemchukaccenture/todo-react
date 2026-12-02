@@ -1,0 +1,16 @@
+{
+  "deliverables": [
+    {
+      "path": "src/components/Todo.jsx",
+      "type": "MODIFY",
+      "description": "Pre-populate, validate, save or cancel the local title editor while managing input and Edit-button focus.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Update only the matching todo title by stable id while preserving all other tasks and fields.",
+      "agent": "Coder"
+    }
+  ]
+}
