@@ -1,0 +1,40 @@
+{
+  "deliverables": [
+    {
+      "path": "src/components/Todo.jsx",
+      "type": "MODIFY",
+      "description": "Implement prefilled inline title editing, save/cancel behavior, validation, accessible errors, and focus restoration.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/index.css",
+      "type": "MODIFY",
+      "description": "Add inline validation styling and apply the project button and color conventions used by the editor.",
+      "agent": "Coder"
+    },
+    {
+      "path": "package.json",
+      "type": "MODIFY",
+      "description": "Add the minimal component-test dependencies and Vitest test script.",
+      "agent": "Coder"
+    },
+    {
+      "path": "vite.config.js",
+      "type": "MODIFY",
+      "description": "Configure Vitest to execute component tests in jsdom.",
+      "agent": "Coder"
+    },
+    {
+      "path": "yarn.lock",
+      "type": "MODIFY",
+      "description": "Regenerate the Yarn lockfile for the declared testing dependencies.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/components/Todo.test.jsx",
+      "type": "CREATE",
+      "description": "Test AC-1 through AC-6 for inline prefill, save, state preservation, cancel, validation, and focus behavior.",
+      "agent": "Tester"
+    }
+  ]
+}
