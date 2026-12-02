@@ -1,0 +1,22 @@
+{
+  "deliverables": [
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Derive global task counts from existing state and render a separate status beside the preserved heading.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/index.css",
+      "type": "MODIFY",
+      "description": "Align the heading and summary with wrapping above the task list.",
+      "agent": "Coder"
+    },
+    {
+      "path": "tests/task-progress.browser.js",
+      "type": "CREATE",
+      "description": "Provide a dependency-free browser smoke test for AC-1 through AC-7, including list labeling and deletion focus.",
+      "agent": "Tester"
+    }
+  ]
+}
