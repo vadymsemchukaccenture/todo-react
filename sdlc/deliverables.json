@@ -1,0 +1,28 @@
+{
+  "deliverables": [
+    {
+      "path": "src/App.jsx",
+      "type": "MODIFY",
+      "description": "Add local search state, an accessible live search input, combined title/filter matching, and derived alphabetical ordering.",
+      "agent": "Coder"
+    },
+    {
+      "path": "package.json",
+      "type": "MODIFY",
+      "description": "Add a component test script and development-only Vitest, jsdom, and React Testing Library dependencies.",
+      "agent": "Coder"
+    },
+    {
+      "path": "yarn.lock",
+      "type": "MODIFY",
+      "description": "Record the dependency resolutions generated after adding the component test tooling.",
+      "agent": "Coder"
+    },
+    {
+      "path": "src/App.test.jsx",
+      "type": "CREATE",
+      "description": "Cover live case-insensitive search, filter conjunctions, clearing, task workflows, accessibility, counts, and ordering.",
+      "agent": "Tester"
+    }
+  ]
+}
