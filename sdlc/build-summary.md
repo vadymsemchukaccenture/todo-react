@@ -1,16 +1,15 @@
-# Build Summary
+# Build summary
 
 ## Summary
 
-Implemented editable todo titles with local draft state, trimmed non-empty validation, accessible feedback, Save and Cancel behavior, and focus restoration to the originating Edit button. Title updates are committed immutably by stable task `id`, preserving completion state, unrelated tasks, and filtering behavior.
+Implemented accessible todo-title editing with a pre-populated local draft, trimmed non-empty validation, save and cancel behavior, transition-based focus restoration, stable-ID-only immutable updates, and the required `My Todo App` entry heading.
 
 ## Files changed
 
 | File | Action | Description |
 | --- | --- | --- |
-| `src/components/Todo.jsx` | modify | Added pre-populated editing, validation, trimmed saving, cancellation, accessible error attributes, and editor/button focus management. |
-| `src/App.jsx` | modify | Updated the title callback to replace only the matching stable-ID task with a new object via a functional state update. |
-| `sdlc/build-summary.md` | create | Recorded implementation scope and verification results. |
+| `src/components/Todo.jsx` | Modify | Preserved the edit draft and accessible validation flow, and clears stale validation feedback when the user corrects the title. |
+| `src/App.jsx` | Modify | Uses immutable stable-ID title updates that preserve all other task data and changed the heading to `My Todo App`. |
 
 ## Unplanned file changes
 
@@ -27,11 +26,5 @@ None.
 ## Assumptions made
 
 - The existing `name` field remains the task title and `id` remains stable identity.
-- The existing custom `usePrevious` focus pattern is the project-preferred mechanism for detecting editor open/close transitions.
-- No restricted guideline documents or stored architecture/pattern memories were available; the design's supplied accessibility, validation, stable-identity, and scoped-change constraints were applied directly.
-
-## Verification
-
-- `git diff --check -- src/App.jsx src/components/Todo.jsx` passed.
-- `npm run lint` could not run because dependencies are not installed (`eslint: not found`).
-- A targeted test pass could not run because `package.json` declares no `test` script and the project snapshot declares no test tooling. No dependencies or tests were added.
+- No applicable restricted company guideline was found; the supplied accessibility, stable-identity, and validation constraints were applied.
+- No feature test files or test script are declared, so changed-file-scoped Vitest execution was attempted with the existing installation.

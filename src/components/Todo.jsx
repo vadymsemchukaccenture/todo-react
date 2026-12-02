@@ -20,6 +20,7 @@ function Todo(props) {
 
   function handleChange(event) {
     setNewName(event.target.value);
+    setValidationMessage("");
   }
 
   function beginEditing() {
