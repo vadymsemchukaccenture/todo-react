@@ -1,0 +1,38 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given tasks contain titles with mixed capitalization, When the user enters part of a title with different capitalization, Then only tasks whose titles contain the query case-insensitively are displayed."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given the search input is visible, When the user changes its value, Then the task list updates immediately without submission."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given a non-empty search query is applied, When the user clears the input, Then all tasks allowed by the currently selected status filter are displayed."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given All is selected, When the user searches for a title, Then only matching tasks from the full task set are displayed."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given Active is selected, When the user searches for a title, Then only matching active tasks are displayed."
+  },
+  {
+    "id": "AC-6",
+    "text": "Given Completed is selected, When the user searches for a title, Then only matching completed tasks are displayed."
+  },
+  {
+    "id": "AC-7",
+    "text": "Given a search query is present, When the user switches between All, Active, and Completed, Then the query remains applied with the newly selected status filter."
+  },
+  {
+    "id": "AC-8",
+    "text": "Given tasks exist but none match the combined search and status criteria, When the filters are evaluated, Then no task rows are displayed."
+  },
+  {
+    "id": "AC-9",
+    "text": "Given the existing task actions are available, When a user adds, edits, completes, uncompletes, or deletes a task, Then the action continues to work and the updated list still respects the active search and status filter."
+  }
+]
