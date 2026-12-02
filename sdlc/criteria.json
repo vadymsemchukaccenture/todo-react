@@ -1,0 +1,26 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given a visible todo task, When the user selects Edit, Then an editing form appears with its title input focused and populated with the task's current title."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given the title editor contains a valid changed title, When the user selects Save, Then that task displays the trimmed new title and the editor closes."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given a title editor containing changes, When the user selects Cancel, Then the original task title remains displayed and the editor closes without saving those changes."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given a title editor containing only spaces or an empty string, When the user submits the form, Then the existing title is not replaced with a blank value and the editor remains usable for correction."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given a task with a known completion state and other tasks in the list, When the user saves a new title, Then only that task's title changes and its completion state, the other tasks, and active filter remain unchanged."
+  },
+  {
+    "id": "AC-6",
+    "text": "Given the editor was opened from an Edit button, When the user saves or cancels, Then focus returns to that task's Edit button."
+  }
+]
