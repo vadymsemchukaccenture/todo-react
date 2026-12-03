@@ -1,0 +1,21 @@
+{
+  "run_id": "7025f791-d3d1-4850-923b-18746e99277a",
+  "created": "2026-12-03T12:57:33.341133+00:00",
+  "exceptions": [
+    {
+      "stage": "qa",
+      "class": "rejected",
+      "detail": "QA review not APPROVED after all retries (sdlc/qa-review.md)"
+    },
+    {
+      "stage": "qa",
+      "class": "loop_exhausted",
+      "detail": "qa_loop exhausted after 2 attempts (qa still 'rejected'); continuing to 'approved' with the finding recorded"
+    },
+    {
+      "stage": "traceability",
+      "class": "criteria_uncovered",
+      "detail": "not covered by any probe or test: AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7"
+    }
+  ]
+}

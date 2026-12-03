@@ -55,6 +55,9 @@ function App(props) {
     setTasks(editedTaskList);
   }
 
+  const totalCount = tasks.length;
+  const completedCount = tasks.filter((task) => task.completed).length;
+
   const taskList = tasks
     ?.filter(FILTER_MAP[filter])
     .map((task) => (
@@ -103,6 +106,9 @@ function App(props) {
       <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
         {headingText}
       </h2>
+      <p>
+        {completedCount} of {totalCount} tasks completed
+      </p>
       <ul
         aria-labelledby="list-heading"
         className="todo-list stack-large stack-exception"
