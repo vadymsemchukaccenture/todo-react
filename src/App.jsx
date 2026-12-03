@@ -85,6 +85,9 @@ function App(props) {
 
   const tasksNoun = taskList.length !== 1 ? "tasks" : "task";
   const headingText = `${taskList.length} ${tasksNoun} remaining`;
+  const totalCount = tasks.length;
+  const completedCount = tasks.filter((task) => task.completed).length;
+  const totalTasksNoun = totalCount === 1 ? "task" : "tasks";
 
   const listHeadingRef = useRef(null);
   const prevTaskLength = usePrevious(tasks.length);
@@ -100,9 +103,21 @@ function App(props) {
       <h1>TodoMatic</h1>
       <Form addTask={addTask} />
       <div className="filters btn-group stack-exception">{filterList}</div>
-      <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
-        {headingText}
-      </h2>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "baseline",
+          gap: "0.5rem 1.25rem",
+        }}
+      >
+        <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
+          {headingText}
+        </h2>
+        <p style={{ margin: 0 }}>
+          {completedCount} of {totalCount} {totalTasksNoun} completed
+        </p>
+      </div>
       <ul
         aria-labelledby="list-heading"
         className="todo-list stack-large stack-exception"
