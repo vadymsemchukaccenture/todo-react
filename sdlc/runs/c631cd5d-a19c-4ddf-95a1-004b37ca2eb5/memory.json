@@ -10,6 +10,24 @@
         "dates": 2,
         "finding": "Add and pass a rendered regression smoke check covering: add a task, edit it, complete it, delete it, and exercise filtering."
       }
+    ],
+    "tester:1": [
+      {
+        "dates": 3,
+        "finding": "Add or execute independent browser tests for each audit row: render the two-of-five baseline; add; toggle twice; delete completed and active while checking focus; cycle all filters and check rows and counts; check a no-match filter; delete the last completed task and check singular and empty text; e"
+      },
+      {
+        "dates": 3,
+        "finding": "The runtime check was skipped; the real application and normal entry point remain unverified."
+      },
+      {
+        "dates": 2,
+        "finding": "The tester noted that source inspection shows the heading is `TodoMatic`, not the requested smoke-check text `My Todo App`; rendered behavior was not verified. The design calls for preserving the existing heading."
+      },
+      {
+        "dates": 2,
+        "finding": "Add and pass a visual/runtime verification that the heading remains at the same semantic level and that layout/spacing and all other visible content are unchanged."
+      }
     ]
   },
   "slot": "recurring_rejection_patterns"
