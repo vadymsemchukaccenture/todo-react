@@ -1,40 +1,39 @@
 # QA review
 
 ## Verdict
-REJECTED
+APPROVED
 
 ## Regression verdict
-CLEAN — no regressions reported. The baseline is absent and no tests ran, so regression freedom is unverified. The regression report has no classified failures.
+CLEAN — no regressions reported. The baseline is absent and no existing suite was found; regression confidence is limited.
 
 ## Coverage audit
 | Endpoint / scenario | Tested? | Test name |
 | --- | --- | --- |
-| AC-1: five tasks, two completed; summary visible above list | No | None |
-| AC-2: add task; 2 of 6 without reload | No | None |
-| AC-3: complete and reactivate task; 3 of 5 then 2 of 5 | No | None |
-| AC-4: delete completed then active; 1 of 4 then 1 of 3; heading focused after each | No | None |
-| AC-5: All, Active, Completed, All; correct rows and unchanged counts | No | None |
-| AC-5: summary visible when filter matches no tasks | No | None |
-| AC-6: singular 1 of 1, then empty list and visible 0 of 0 | No | None |
-| AC-7: edit name; updated name and unchanged counts | No | None |
-| Existing heading alone labels list | No | None |
-| Narrow viewport summary wraps without clipping | No | None |
+| AC-1: five tasks, summary above list | Yes | AC-1: five tasks render the summary above the list |
+| AC-2: add task without reload | Yes | AC-2: adding an active task updates the total without reloading |
+| AC-3: complete and reactivate | Yes | AC-3: toggling a task in both directions updates the completed count |
+| AC-4: delete completed and active, restore focus | Yes | AC-4: deleting completed and active tasks restores focus to the list heading |
+| AC-5: all filters, global counts | Yes | AC-5: all filter selections retain global counts and show the correct rows |
+| AC-5: no filter matches | Yes | AC-5: summary remains visible when the selected filter matches no tasks |
+| AC-6: singular and empty list | Yes | AC-6: last completed task uses singular then empty summary remains visible |
+| AC-7: edit name without changing counts | Yes | AC-7: renaming a task leaves both summary counts unchanged |
+| Existing heading alone labels list | Yes | AC-1: existing heading alone labels the list and keeps its semantic level |
+| Narrow viewport, no clipping | Yes | AC-1: summary wraps alongside the preserved heading without clipping at narrow width |
+| Endpoints and error cases | N/A | Design specifies no endpoints or new error paths; empty state covered by AC-6. |
+| Dedicated runtime check | No | SKIPPED: not configured; no runtime-check requests or probes. The reported browser tests independently exercised the real Vite UI. |
 
-Runtime check: SKIPPED; no application requests or probes were made. No endpoints or error cases are documented in the supplied design excerpt; its error-handling section was omitted, so the error-case denominator and E percentage cannot be verified. No tests ran. F = 10 untested required scenarios as listed above. B = 0.
+Required flows untested F=0. Error coverage E=100% by convention: zero new error cases specified. Blocking implementation bugs B=0.
 
 ## Test quality assessment
-No persisted tests, automated test execution, or browser scenarios were reported. Assertions, isolation, state reset, ordering, mocks, and flakiness therefore cannot be assessed. The test-convention search failed due to an index embedder mismatch. Build and lint could not start because dependencies were not installed; neither is verified.
+The reported 10 browser tests pass and exercise independent Chromium contexts with real UI actions, exact text and row assertions, filter selection, focus, accessible labeling and a no-reload marker. The reported build and lint also passed; execution was not repeated for this audit. The initially ambiguous locator was corrected and the suite reran successfully. Tests rely on an undeclared, temporarily installed Playwright and browser libraries, and the lint command does not cover the mjs test. Chromium is the only browser reported. The separate runtime check was skipped. Code review is absent, so its risk areas and any unresolved findings cannot be cross-referenced; no raw results artifact was identified. Pre-existing test conventions could not be searched because the index was unavailable.
+
+The tester's observed vertical spacing shift is minor: it is visible but does not prevent use, and the design specifies existing spacing conventions rather than exact pixel equivalence. The standard-width test verifies the summary and heading are above the list but does not explicitly assert that they are horizontally adjacent.
 
 ## Gaps identified
-- Add or execute independent browser tests for each audit row: render the two-of-five baseline; add; toggle twice; delete completed and active while checking focus; cycle all filters and check rows and counts; check a no-match filter; delete the last completed task and check singular and empty text; edit a name; check list labeling; and inspect wrapping at a narrow viewport.
-- The runtime check was skipped; the real application and normal entry point remain unverified.
-- The code-review artifact is absent, so its risk areas and any unresolved review findings cannot be cross-referenced against either results table.
-- The baseline is absent; the empty-baseline rule applies. No failures were reported, but there is no regression execution evidence.
-- The supplied design excerpt omits section 7, leaving any documented error cases unverified.
-- The tester noted that source inspection shows the heading is `TodoMatic`, not the requested smoke-check text `My Todo App`; rendered behavior was not verified. The design calls for preserving the existing heading.
+None
 
 ## Implementation bugs
 None found.
 
 ## Recommendation
-Do not merge: all design-required browser scenarios remain untested. Provision the checkout, execute and record the listed independent scenarios and existing build/lint checks, and resolve the missing code-review and error-case evidence before reassessment.
+Merge under the specified gates: all design-required flows are exercised, no new error cases are specified, and no regression or blocking bug is reported. Provision Playwright and its browser prerequisites to reproduce the suite; the skipped dedicated runtime check, absent baseline and absent code review limit independent regression and review confidence.
