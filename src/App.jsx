@@ -86,6 +86,10 @@ function App(props) {
   const tasksNoun = taskList.length !== 1 ? "tasks" : "task";
   const headingText = `${taskList.length} ${tasksNoun} remaining`;
 
+  const totalCount = tasks.length;
+  const completedCount = tasks.filter(FILTER_MAP.Completed).length;
+  const activeCount = totalCount - completedCount;
+
   const listHeadingRef = useRef(null);
   const prevTaskLength = usePrevious(tasks.length);
 
@@ -103,6 +107,7 @@ function App(props) {
       <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
         {headingText}
       </h2>
+      <p>{activeCount} active · {completedCount}/{totalCount} completed</p>
       <ul
         aria-labelledby="list-heading"
         className="todo-list stack-large stack-exception"
