@@ -1,0 +1,22 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given two active tasks and one completed task, When the app opens on All, Then it shows `2 active \u00b7 1/3 completed` and the heading `3 tasks remaining`."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given that same task list, When the user switches to Active, Completed, and back to All without changing any tasks, Then the summary stays `2 active \u00b7 1/3 completed` and the heading reads `2 tasks remaining`, `1 task remaining`, and `3 tasks remaining`, respectively."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given two active tasks and one completed task, When the user adds a task, completes it, and deletes it, Then the summary updates after each action to `3 active \u00b7 1/4 completed`, `2 active \u00b7 2/4 completed`, and `2 active \u00b7 1/3 completed`, respectively."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given a task with a saved completion status, When the user edits only its name, Then the new name is displayed and the summary counts remain unchanged."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given the implementation and updated Vitest coverage for the summary, When `npm test`, `npm run lint`, and `npm run build` are run, Then all three commands pass."
+  }
+]
