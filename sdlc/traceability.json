@@ -1,0 +1,65 @@
+[
+  {
+    "criterion": "AC-1",
+    "text": "Given five tasks with two completed, When the app renders, Then `2 of 5 tasks completed` is visible above the task list.",
+    "probes": [],
+    "tests": [
+      "app/tests/task-summary.test.mjs"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-2",
+    "text": "Given two completed tasks out of five, When the user adds a task, Then the indicator shows `2 of 6 tasks completed` without a reload.",
+    "probes": [],
+    "tests": [
+      "app/tests/task-summary.test.mjs"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-3",
+    "text": "Given two completed tasks out of five, When the user completes an active task and then marks it active again, Then the indicator shows `3 of 5 tasks completed` after the first change and `2 of 5 tasks completed` after the second.",
+    "probes": [],
+    "tests": [
+      "app/tests/task-summary.test.mjs"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-4",
+    "text": "Given two completed tasks out of five, When the user deletes a completed task and then deletes an active task, Then the indicator shows `1 of 4 tasks completed` after the first deletion and `1 of 3 tasks completed` after the second, and focus returns to the list heading after each deletion.",
+    "probes": [],
+    "tests": [
+      "app/tests/task-summary.test.mjs"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-5",
+    "text": "Given a mix of active and completed tasks, When the user switches among All, Active, and Completed, Then the list continues to show the appropriate tasks and the progress counts remain unchanged.",
+    "probes": [],
+    "tests": [
+      "app/tests/task-summary.test.mjs"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-6",
+    "text": "Given one completed task remains, When the user deletes it, Then `0 of 0 tasks completed` remains visible and the task list is empty.",
+    "probes": [],
+    "tests": [
+      "app/tests/task-summary.test.mjs"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-7",
+    "text": "Given a task exists, When the user edits its name, Then the new name appears and neither progress count changes.",
+    "probes": [],
+    "tests": [
+      "app/tests/task-summary.test.mjs"
+    ],
+    "status": "test-linked"
+  }
+]

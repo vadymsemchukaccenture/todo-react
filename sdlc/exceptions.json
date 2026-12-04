@@ -1,0 +1,16 @@
+{
+  "run_id": "c631cd5d-a19c-4ddf-95a1-004b37ca2eb5",
+  "created": "2026-12-03T12:12:00.736096+00:00",
+  "exceptions": [
+    {
+      "stage": "code_review",
+      "class": "rejected",
+      "detail": "Code review not APPROVED after all retries (sdlc/code-review.md)"
+    },
+    {
+      "class": "read_loop",
+      "stage": "code_reviewer",
+      "detail": "Code Reviewer stopped after 8 consecutive failed read_file calls (read loop)"
+    }
+  ]
+}
